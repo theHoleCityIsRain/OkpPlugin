@@ -1,0 +1,19 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# 构建产物（由 run.sh 生成，不入库）
+fastcommic/build/
+plugin/*.jar
+plugin/*.aar
+plugin/*.zip
+plugin/api.json
+plugin/.work/
+plugin/classes/
+plugin/神漫漫画/
+plugin/包满漫画/
+tools/*.class
+plugin/*/

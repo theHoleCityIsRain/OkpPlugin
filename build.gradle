@@ -1,0 +1,22 @@
+// 独立构建脚本：只包含 fastcommic 这一个插件模块
+buildscript {
+    // AGP 7.4.0 + Kotlin 1.9.22（与模块里的 Compose 编译器 1.5.7 匹配）
+    ext.android_plugin_version = '7.4.0'
+    ext.kotlin_version = '1.9.21'
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:$android_plugin_version"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}
