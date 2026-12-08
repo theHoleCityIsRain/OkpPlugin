@@ -1,0 +1,61 @@
+{
+ "sites": [
+  {
+   "key": "xs_xgct",
+   "name": "西瓜卡通",
+   "type": 3,
+   "api": "csp_XgcartoonSpider",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "ext": {
+    "url": "https://cn.xgcartoon.com",
+    "tag": "video",
+    "search": "/search?q={{key}}",
+    "ruleSearch": {
+     "list": "class.topic-list-box",
+     "name": "class.h3@text",
+     "href": "a@href",
+     "cover": "amp-img@src",
+     "remark": "class.topic-list-item--author@text"
+    },
+    "explore": [
+     {
+      "title": "全部",
+      "url": "/classify?type=%2a&region=%2a&state=%2a&filter=%2a"
+     },
+     {
+      "title": "国漫",
+      "url": "/classify?type=%2a&region=cn&state=%2a&filter=%2a"
+     },
+     {
+      "title": "日本",
+      "url": "/classify?type=%2a&region=jp&state=%2a&filter=%2a"
+     },
+     {
+      "title": "韩国",
+      "url": "/classify?type=%2a&region=kr&state=%2a&filter=%2a"
+     },
+     {
+      "title": "欧美",
+      "url": "/classify?type=%2a&region=en&state=%2a&filter=%2a"
+     },
+     {
+      "title": "连载中",
+      "url": "/classify?type=%2a&region=%2a&state=serial&filter=%2a"
+     },
+     {
+      "title": "已完结",
+      "url": "/classify?type=%2a&region=%2a&state=published&filter=%2a"
+     }
+    ],
+    "key": "xs_xgct"
+   }
+  }
+ ],
+ "parses": [],
+ "lives": [],
+ "flags": [],
+ "wallpaper": "",
+ "spider": "./spider-final.jar"
+}

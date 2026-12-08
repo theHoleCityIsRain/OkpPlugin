@@ -1,0 +1,60 @@
+{
+  "sites": [
+    {
+      "key": "vl_60e83e",
+      "name": "西瓜卡通",
+      "type": 3,
+      "api": "csp_JsonRuleSpider",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": {
+        "url": "https://www.xgcartoon.com",
+        "tag": "browserPlay",
+        "search": "/search?q={{key}}",
+        "ruleSearch": {
+          "list": "class.topic-list-box",
+          "name": "class.h3@text",
+          "href": "a@href",
+          "cover": "amp-img@src",
+          "remark": "class.topic-list-item--author@text"
+        },
+        "explore": [
+          {
+            "title": "全部",
+            "url": "https://www.xgcartoon.com/classify?type=%2a&region=%2a&state=%2a&filter=%2a&page={{page}}"
+          },
+          {
+            "title": "国漫",
+            "url": "https://www.xgcartoon.com/classify?type=%2a&region=cn&state=%2a&filter=%2a&page={{page}}"
+          },
+          {
+            "title": "日本",
+            "url": "https://www.xgcartoon.com/classify?type=%2a&region=jp&state=%2a&filter=%2a&page={{page}}"
+          },
+          {
+            "title": "韩国",
+            "url": "https://www.xgcartoon.com/classify?type=%2a&region=kr&state=%2a&filter=%2a&page={{page}}"
+          },
+          {
+            "title": "欧美",
+            "url": "https://www.xgcartoon.com/classify?type=%2a&region=en&state=%2a&filter=%2a&page={{page}}"
+          },
+          {
+            "title": "连载中",
+            "url": "https://www.xgcartoon.com/classify?type=%2a&region=%2a&state=serial&filter=%2a&page={{page}}"
+          },
+          {
+            "title": "已完结",
+            "url": "https://www.xgcartoon.com/classify?type=%2a&region=%2a&state=published&filter=%2a&page={{page}}"
+          }
+        ]
+      }
+    }
+  ],
+  "parses": [],
+  "lives": [],
+  "flags": [],
+  "wallpaper": "",
+  "spider": "./spider-final.jar"
+}

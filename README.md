@@ -110,6 +110,65 @@ bash tools/run_probe.sh          # 输出 /tmp/ruleprobe.tsv
 - 请遵守你所在地区的法律法规，不要用它传播侵权内容或从事违法活动；
 - 因使用本项目产生的任何后果由使用者自行承担。
 
+
+## 在 DSH 里用（傻瓜化）
+
+把仓库克隆下来，用 DeepSeek Harness 打开这个目录即可——它会自动读到：
+
+- `AGENTS.md`：构建命令、api.json 约定、交付检查
+- `.agents/skills/url-to-plugin/SKILL.md`：完整的「网址 → 插件 zip」流程
+
+然后只要对 DSH 说一句：
+
+```
+把这个站做成插件：https://example.com
+```
+
+DSH 会自己执行：识别站点 → 验证搜索/分类 → 生成 zip → 报告路径与限制。
+识别不了的站，它会按 skill 里的步骤加 `PROFILES` 模板，或者写专用 Spider。
+
+也可以手动跑同一条链路：
+
+```bash
+bash tools/make-plugin.sh https://example.com 关键词
+```
+
+产物在 `plugin/<站点名>-<hash>.zip`。
+
+> 只想生成插件、不想装 Android SDK：把 Release 里的 `spider-final.jar` 放到 `plugin/` 下，
+> 然后直接 `python3 tools/vodgen.py <URL>`（browserPlay 插件不需要重新编译 jar）。
+
+## 视频站生成器的能力边界
+
+| 站点类型 | 结果 |
+| --- | --- |
+| 苹果CMS（`index.php/vod`） | 搜索 + 分类 + browserPlay 插件 |
+| 已知指纹（如 `profile:xgcartoon`） | 同上，且可扩展专用 Spider 做原生播放 |
+| Bunny Stream / BMHTV 播放器 | 可写专用 Spider：`chapter_id → vid → playlist.m3u8` |
+| 需要登录 / 强加密 / 纯 JS 渲染 | 明确告知不支持，不硬交付 |
+
 ## 许可证
 
 GPLv3。第三方组件与移植代码的来源声明见 [fastcommic/README.md](fastcommic/README.md)。
+
+## 视频站点生成器（MVP）
+
+`tools/vodgen.py`：输入一个视频站网址，自动识别站点类型、验证搜索/分类、生成
+`browserPlay` 插件（只给列表，点条目用 App 内置浏览器打开详情页并捕获播放）。
+
+```bash
+python3 tools/vodgen.py https://example.com --kw 测试关键词
+# 产物：plugin/<站点名>-<hash>.zip
+```
+
+目前内置两类识别：
+
+| 类型 | 说明 |
+| --- | --- |
+| `maccms_v10`（苹果CMS） | 用 `/index.php/ajax/data` 搜索接口 + `/index.php/vod/type/id/N/page/M.html` 分类 |
+| `profile:xgcartoon` | 西瓜卡通：`/search?q=` + `div.topic-list-box` + `/classify` 分类 |
+
+新增站点：在 `PROFILES` 里加一条指纹规则即可（list/name/href/cover/remark + search + explore）。
+
+> `browserPlay` 要求列表项的 `vod_id` 就是可直接打开的详情页 URL——插件侧已经对
+> `tag=browserPlay/webBook` 输出裸 URL（不带 `key@@` 前缀）。

@@ -344,11 +344,13 @@ open class JsonRuleSpider : Spider() {
         for (n in nodes) {
             val href = urlOf(n, rc.href)
             if (href.isEmpty()) continue
+            val itemName = value(n, rc.name)
+            if (itemName.contains("{{") || href.contains("{{")) continue
             list.put(JSONObject().apply {
-                put("vod_id", pack(site.key, absolute(site.url, href)))
+                put("vod_id", vodIdOf(site, absolute(site.url, href)))
                 // 用 rc：ruleCategory 为空时上面已回退到 ruleSearch，这里字段必须跟着回退，
                 // 否则会出现"列表有数据、标题/封面全空"（咚漫、大树都踩过）
-                put("vod_name", value(n, rc.name))
+                put("vod_name", itemName)
                 put("vod_pic", absolute(site.url, value(n, rc.cover)))
                 put("vod_remarks", value(n, rc.remark))
                 put("vod_tag", site.tag)
@@ -495,9 +497,12 @@ open class JsonRuleSpider : Spider() {
                 for (n in nodes(doc, rc.list)) {
                     val href = urlOf(n, rc.href)
                     if (href.isEmpty()) continue
+                    val itemName = value(n, rc.name)
+                    // AMP 页面里会混进 <template> 占位行（{{ name }} / {{ cartoon_id }}），跳过
+                    if (itemName.contains("{{") || href.contains("{{")) continue
                     list.put(JSONObject().apply {
-                        put("vod_id", pack(site.key, absolute(site.url, href)))
-                        put("vod_name", value(n, rc.name))
+                        put("vod_id", vodIdOf(site, absolute(site.url, href)))
+                        put("vod_name", itemName)
                         put("vod_pic", absolute(site.url, value(n, rc.cover)))
                         put("vod_remarks", value(n, rc.remark))
                         put("vod_tag", site.tag)
@@ -943,6 +948,13 @@ open class JsonRuleSpider : Spider() {
             .filter { it.isNotEmpty() }
             .joinToString("\n")
     }
+
+    /**
+     * browserPlay / webBook 这类"点了直接交给浏览器打开"的站点，vod_id 必须是**裸 URL**：
+     * App 会拿它去 toParseWeb()/toWeb()，如果带 `key@@` 前缀就打不开了。
+     */
+    private fun vodIdOf(site: SiteRule, url: String): String =
+        if (site.tag == "browserPlay" || site.tag == "webBook") url else pack(site.key, url)
 
     private fun emptyListJson(): String = """{"list":[]}"""
 
