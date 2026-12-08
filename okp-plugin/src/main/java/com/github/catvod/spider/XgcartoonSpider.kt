@@ -64,7 +64,10 @@ class XgcartoonSpider : JsonRuleSpider() {
             Log.i(TAG, "[detail] $title 剧集=${episodes.size} 首集=${episodes.values.first().first}")
 
             val sorted = episodes.entries.sortedBy { it.value.second }
-            val playUrl = sorted.joinToString("#") { (cid, v) -> "${v.first}\$${cid}" }
+            // 注意：这里放的是**整条接口地址**，不是裸 chapter_id。
+            // 宿主如果按"播放地址"做去重/缓存，裸 id 可能被当成同一个 key；
+            // 整条 URL 里带 chapter_id，天然一集一个，不会串集。
+            val playUrl = sorted.joinToString("#") { (cid, v) -> "${v.first}\$${apiUrlOf(cid)}" }
 
             val vod = JSONObject().apply {
                 put("vod_id", raw)
@@ -84,18 +87,21 @@ class XgcartoonSpider : JsonRuleSpider() {
     // ---------------------------------------------------------------- 播放
 
     override fun playerContent(flag: String, id: String, vipFlags: List<String>): String {
-        val cid = id.substringAfter("@@").trim()
-        Log.i(TAG, "[reader] chapter_id=$cid")
+        val raw = id.substringAfter("@@").trim()
+        val api = if (raw.contains("chapter_id=")) raw else apiUrlOf(raw)
+        val cid = Regex("[?&]chapter_id=([^&]+)").find(api)?.groupValues?.get(1).orEmpty()
+        Log.i(TAG, "[reader] chapter_id=$cid api=$api")
         return try {
-            val api = "$SITE/user/amp/content_pframe_url?chapter_id=$cid&level=middle&expires=3600"
             val body = net(api, referer = "$SITE/") ?: return Result.error("播放接口失败")
             val data = JsonParser.parseString(body).asJsonObject.get("data")?.asString.orEmpty()
             val vid = Regex("[?&]vid=([^&]+)").find(data)?.groupValues?.get(1)
                 ?: return Result.error("没有拿到 vid")
             val m3u8 = "https://xgct-video.bzcdn.net/$vid/playlist.m3u8"
             Log.i(TAG, "[reader] vid=$vid -> $m3u8")
+            // 用浏览器 UA 请求：有些 CDN 节点只放行浏览器 UA，
+            // ExoPlayer 默认 UA 会被 301/拒绝。
             Result.get().url(m3u8).parse(0)
-                .header(mapOf("Referer" to "$SITE/", "User-Agent" to UA))
+                .header(mapOf("User-Agent" to UA))
                 .string()
         } catch (t: Throwable) {
             Log.e(TAG, "[reader] 失败: ${t.javaClass.simpleName} ${t.message}")
@@ -104,6 +110,10 @@ class XgcartoonSpider : JsonRuleSpider() {
     }
 
     // ---------------------------------------------------------------- 内部
+
+    /** 每一集的取流接口地址（含 chapter_id，天然唯一） */
+    private fun apiUrlOf(cid: String): String =
+        "$SITE/user/amp/content_pframe_url?chapter_id=$cid&level=middle&expires=3600"
 
     private fun net(url: String, referer: String = SITE + "/"): String? = try {
         Net.get(url, mapOf("Referer" to referer, "User-Agent" to UA))
