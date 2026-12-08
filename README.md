@@ -1,7 +1,7 @@
 # OkpPlugin
 
-一个面向 Android TV / 手机播放器的 **漫画 / 图文 / 小说插件**，可独立编译成可热插拔的
-`spider-final.jar` + `api.json` 插件包。
+一个面向 Android TV / 播放器的 **插件工程**：用一套**开放的插件规则体系**（`api.json` + 规则引擎），
+把网站的搜索、分类、详情、播放接入宿主 App，可独立编译成可热插拔的 `spider-final.jar` + `api.json`。
 
 > 本项目以 **GPLv3** 发布。插件里的选择器求值层移植自开源阅读项目 Legado（GPLv3），
 > 来源与移植范围见 [okp-plugin/README.md](okp-plugin/README.md)。
