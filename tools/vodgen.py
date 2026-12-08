@@ -286,7 +286,8 @@ def main():
     plugin_name = f"{name}-{suffix}"
     api = build_plugin(base, args.name or name, info, explore, suffix)
 
-    d, zp = write_zip(args.out, plugin_name, api, args.jar)
+    out_dir = os.path.normpath(args.out)
+    d, zp = write_zip(out_dir, plugin_name, api, args.jar)
     print(f"[4/4] 已生成：{d}")
     print(f"       zip：{zp}  ({os.path.getsize(zp)//1024} KB)")
     print("\n安装后行为：搜索/分类出列表 → 点条目 → App 内置浏览器打开详情页 → 捕获播放")
