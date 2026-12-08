@@ -42,6 +42,19 @@ tools/RuleProbe.java    规则离线体检
 - 列表规则要能过滤掉 AMP/Nuxt 的模板占位行（name/href 含 `{{` 的跳过）。
 - 新增站点优先只改 `api.json`；接口有签名/AES/私有播放器时才写专用 Spider。
 
+## 输出格式（强约束，别写错）
+
+`detailContent` 的返回**必须按 `tag` 区分**，三种类型互不通用：
+
+| tag | 必须返回 | 禁止 |
+| --- | --- | --- |
+| `manga` | `CommicChapter` 列表：`Result.get().commicChapterData(ChapterList(chapterList=..., from=key, descs=intro))` | vod JSON、`vod_play_url` |
+| `novel` | `NovelChapter` 列表：`Result.get().setNoveChpterData(NovelChpterList(...))` | vod JSON、`vod_play_url` |
+| `video` / `browserPlay` / `webBook` | vod JSON（`vod_play_url = 名称$地址#...`） | ChapterList / NovelChpterList |
+
+专用 Spider 覆写 `detailContent` 时同样遵守；`chapterId` 用 `key@@章节地址` 打包，
+`playerContent` 收到后按 `substringAfter("@@")` 解析。
+
 ## 规则语法（书源风格）
 
 `class.` `tag.` `id.` `text.` 前缀、`@` 链、`||` / `&&`、`##正则##替换`、`{{变量}}`、

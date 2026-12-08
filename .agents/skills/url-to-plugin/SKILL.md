@@ -106,11 +106,23 @@ ls -lh plugin/<站点名>-<hash>.zip
 - 行为：搜索/分类是否可用、是否原生播放
 - 已知限制（VIP 集、地区限制等）
 
+## 输出格式（最容易错的地方）
+
+漫画 / 小说 / 视频的 `detailContent` 返回结构**完全不同**，写专用 Spider 时尤其容易抄错：
+
+- `tag=manga` → `CommicChapter` + `ChapterList`（`commicChapterData`），章节 id 用 `key@@地址` 打包；
+- `tag=novel` → `NovelChapter` + `NovelChpterList`（`setNoveChpterData`）；
+- `tag=video` / `browserPlay` / `webBook` → vod JSON（`vod_play_url`）。
+
+把漫画写成 vod 格式，App 会一直提示"加载失败/没有章节"。打完包至少确认一次
+`SpiderDebug` 里 `detailContent` 的输出是 `commicChapterData` 而不是 `{"list":[{"vod_..."}]}`。
+
 ## 检查清单
 
 - [ ] `ext.key` 与站点 `key` 一致
 - [ ] 列表里没有 `{{ ... }}` 模板占位行
 - [ ] browserPlay 站点输出裸 URL
 - [ ] m3u8 实测 200 + `#EXTM3U`
+- [ ] `tag=manga/novel` 的详情输出是 ChapterList / NovelChpterList，不是 vod
 - [ ] 没有把抓包令牌/账号写进代码或 api.json
 - [ ] 构建命令只改本仓库文件，不动 `legado/` 移植层
