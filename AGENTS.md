@@ -11,6 +11,13 @@ bash plugin/run.sh                      # aar -> dex jar -> api.json -> <PLUGIN_
 PLUGIN_NAME=我的插件 bash plugin/run.sh   # 自定义插件名（= 解压目录名，同名覆盖）
 ```
 
+跨平台（macOS / Linux / Windows，只依赖 Python + JDK + Android SDK）：
+
+```bash
+python tools/make_plugin.py <站点URL> [关键词]   # 自动编译（需要时）+ 生成插件 zip
+python tools/make_plugin.py <站点URL> --rebuild  # 强制重编 jar
+```
+
 环境变量：`ANDROID_SDK`（默认 `$HOME/Library/Android/sdk`）、`BUILD_TOOLS`（默认 `34.0.0`）。
 
 ## 目录

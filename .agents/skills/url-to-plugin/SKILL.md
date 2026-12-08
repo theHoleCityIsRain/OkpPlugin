@@ -19,6 +19,17 @@ ls "$HOME/Library/Android/sdk/build-tools"   # 需要提供 d8 的 build-tools�
 
 没有 `local.properties` 时先写 `sdk.dir=...`（不要提交）。
 
+### Windows
+
+脚本本身是跨平台的，优先用 Python 入口（不需要 bash / Git Bash）：
+
+```powershell
+python tools\make_plugin.py https://example.com 关键词
+```
+
+它会自动切换 `gradlew.bat`、从 `%LOCALAPPDATA%\Android\Sdk` 找 SDK、调用 `d8.jar` 打包。
+只有在需要手动拆步骤时才用 `bash plugin/run.sh`（需 Git Bash / WSL）。
+
 ## 1. 一键尝试（80% 情况够用）
 
 ```bash
