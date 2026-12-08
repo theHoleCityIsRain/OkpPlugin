@@ -18,9 +18,9 @@ PLUGIN_NAME=我的插件 bash plugin/run.sh   # 自定义插件名（= 解压目
 ```
 okp-plugin/src/main/java/com/github/catvod/spider/
   JsonRuleSpider.kt     通用规则引擎（CSS/JSONPath/XPath/JS）
-  XgcartoonSpider.kt    示例：专用爬虫（接口拿 vid -> Bunny playlist.m3u8）
+  XgcartoonSpider.kt    示例：专用解析器（接口取播放标识 -> HLS 地址）
   ...                   其它站点专用类
-  legado/               从 Legado 移植的选择器求值层 —— **不要改**
+  legado/               移植的选择器求值层 —— **不要改**
 okp-plugin/src/main/assets/api.json   站点配置（运行时读取）
 tools/vodgen.py         网址 -> 插件 zip 生成器（MVP，browserPlay）
 tools/RuleProbe.java    规则离线体检
@@ -35,7 +35,7 @@ tools/RuleProbe.java    规则离线体检
 - 列表规则要能过滤掉 AMP/Nuxt 的模板占位行（name/href 含 `{{` 的跳过）。
 - 新增站点优先只改 `api.json`；接口有签名/AES/私有播放器时才写专用 Spider。
 
-## 规则语法（Legado 兼容）
+## 规则语法（书源风格）
 
 `class.` `tag.` `id.` `text.` 前缀、`@` 链、`||` / `&&`、`##正则##替换`、`{{变量}}`、
 `@js:` / `<js>`、`$.` JSON 路径、`$..key` 递归取。

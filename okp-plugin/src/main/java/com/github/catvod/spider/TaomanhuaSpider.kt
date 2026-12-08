@@ -6,7 +6,7 @@ import com.github.catvod.bean.Result
 import com.google.gson.JsonParser
 
 /**
- * 神漫画（m.taomanhua.com / m.kanman.com）专用爬虫。
+ * 神漫画（m.taomanhua.com / m.kanman.com）专用解析器。
  *
  * 图片来自章节接口（v2，返回的是带 auth_key 的完整地址）：
  *   /api/getchapterinfov2?product_id=1&productname=kmh&platformname=wap

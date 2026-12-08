@@ -15,7 +15,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /**
- * 包子漫画（manhuafree / baozimh 系）专用爬虫。
+ * 包子漫画（manhuafree / baozimh 系）专用解析器。
  *
  * 列表/搜索沿用规则；详情与图片走接口 + 站点自己的解码器：
  *

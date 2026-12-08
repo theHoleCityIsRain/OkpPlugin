@@ -1,13 +1,13 @@
 ---
 name: url-to-plugin
-description: Turn a video (or manga/novel) website into an installable OpenPlayer/CatVod-style plugin zip for this repository. Use when the user pastes a site URL and wants a plugin, asks "能不能把这个站做成插件", or wants an existing plugin fixed/extended. Covers running tools/vodgen.py, adding a site PROFILE, writing a dedicated Spider for encrypted/API playback, validating with curl, and packaging the zip.
+description: Turn a video (or manga/novel) website into an installable OpenPlayer-style plugin zip for this repository. Use when the user pastes a site URL and wants a plugin, asks "能不能把这个站做成插件", or wants an existing plugin fixed/extended. Covers running tools/vodgen.py, adding a site PROFILE, writing a dedicated Spider for encrypted/API playback, validating with curl, and packaging the zip.
 ---
 
 # URL → 插件 zip（本仓库的傻瓜化流程）
 
 目标：用户只贴一个网址，产出 `plugin/<站点名>-<hash>.zip`，电视/播放器导入即用。
 
-**先读**：`AGENTS.md`（构建命令、目录约定、api.json 规则字段）。不要修改 `okp-plugin/src/main/java/com/github/catvod/spider/legado/` 下的 Legado 移植代码。
+**先读**：`AGENTS.md`（构建命令、目录约定、api.json 规则字段）。不要修改 `okp-plugin/src/main/java/com/github/catvod/spider/legado/` 下的第三方移植代码。
 
 ## 0. 环境自检（一次）
 
@@ -39,7 +39,7 @@ python3 tools/vodgen.py <URL> --kw <一个站内确实存在的关键词>
 ```python
 "站点指纹": dict(
     search="/search?q={{key}}",      # 搜索 URL 模板
-    list="class.xxx",                # 列表项选择器（Legado 语法：class./tag./id.）
+    list="class.xxx",                # 列表项选择器（书源语法：class./tag./id.）
     name="class.title@text",         # 名称
     href="a@href",                   # 详情链接（相对/绝对都行）
     cover="amp-img@src",             # 封面

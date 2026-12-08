@@ -20,7 +20,7 @@ import java.io.UnsupportedEncodingException
 import java.net.URLEncoder
 
 /**
- * 规则驱动爬虫：一个类吃所有「静态 HTML」站点。
+ * 规则驱动解析器：一个类吃所有「静态 HTML」站点。
  * 站点不再写代码：每个 api.json 站点的 ext 直接内嵌整份规则。
  */
 open class JsonRuleSpider : Spider() {

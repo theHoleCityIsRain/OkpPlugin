@@ -11,7 +11,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /**
- * 美图网（meitulu.me）专用爬虫 —— 图集站，不是「多话漫画」。
+ * 美图网（meitulu.me）专用解析器 —— 图集站，不是「多话漫画」。
  *
  * 站点结构（已实测 /item/3037.html）：
  *   h5                                 → 套图标题

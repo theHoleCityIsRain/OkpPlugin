@@ -3,18 +3,17 @@
 一个面向 Android TV / 手机播放器的 **漫画 / 图文 / 小说插件**，可独立编译成可热插拔的
 `spider-final.jar` + `api.json` 插件包。
 
-> 本项目以 **GPLv3** 发布。插件里的规则引擎部分移植自
-> [Legado（开源阅读）](https://github.com/gedoor/legado)（GPLv3），详见
-> [okp-plugin/LICENSE](LICENSE) 与 [okp-plugin/README.md](okp-plugin/README.md)。
+> 本项目以 **GPLv3** 发布。插件里的选择器求值层移植自开源阅读项目 Legado（GPLv3），
+> 来源与移植范围见 [okp-plugin/README.md](okp-plugin/README.md)。
 
 ## 特性
 
 - **通用规则引擎** `JsonRuleSpider`
   - CSS / JSONPath / XPath / 正则 / JS（Rhino）规则求值
-  - Legado 兼容语法：`class.` `tag.` `id.` `text.`、`@` 链、`||`、`&&`、`##正则##替换`、
+  - 兼容常见书源规则语法：`class.` `tag.` `id.` `text.`、`@` 链、`||`、`&&`、`##正则##替换`、
     `{{变量}}`、`@js:`、`<js>`、`$.` JSON 路径
   - 漫画：`commicChapterData` / `commicPagesData`；小说：`noveChpterData` / `novelPagesData`
-- **站点专属爬虫**（接口带签名 / AES / 特殊解码的站点用专用类）
+- **站点专属解析器**（接口带签名 / AES / 私有播放协议的站点用专用类）
   - `TaomanhuaSpider`、`BaoziSpider`、`AiYouManSpider`、`MeituwangSpider`、`QuanMianSpider`
 - **离线规则体检工具** `tools/RuleProbe.java`：不用上电视就能验证 CSS/JSON 规则
 - **打包脚本**：aar → classes.jar → D8 → dex jar，自动生成可导入的 zip
@@ -103,7 +102,7 @@ bash tools/run_probe.sh          # 输出 /tmp/ruleprobe.tsv
 
 ## 免责声明
 
-本项目仅用于**学习爬虫规则引擎、Android 插件化与网络协议**等技术目的。
+本项目仅用于**学习插件规则体系、Android 插件化与网络协议**等技术目的。
 
 - 仓库内的 `api.json` 只是"规则示例"，指向的第三方站点与本项目作者无关；
 - 规则是否可用、内容是否合法，取决于第三方站点与使用者的实际行为；

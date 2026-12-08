@@ -9,7 +9,7 @@ import org.json.JSONObject
 import org.jsoup.Jsoup
 
 /**
- * 西瓜卡通（cn.xgcartoon.com）专用爬虫。
+ * 西瓜卡通（cn.xgcartoon.com）专用解析器。
  *
  * 站点结构（2026-12 实测）：
  *  - 搜索 /search?q=关键词      → div.topic-list-box 列表

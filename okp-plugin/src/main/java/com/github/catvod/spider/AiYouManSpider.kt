@@ -8,7 +8,7 @@ import com.github.catvod.bean.Result
 import com.google.gson.JsonParser
 
 /**
- * 爱优漫吧（m.iyouman.com，productname=aym）专用爬虫。
+ * 爱优漫吧（m.iyouman.com，productname=aym）专用解析器。
  *
  * 站点是 JSON 接口，规则引擎那套 `@put/@get` + `{{$.x}}` 在这套数据上取不到值：
  *   GET /api/getcomicinfo_body/?comic_id={id}&productname=aym&platformname=wap

@@ -1,5 +1,5 @@
 /*
- * 移植自「开源阅读 / Legado」 https://github.com/gedoor/legado
+ * 移植自开源阅读项目 Legado（GPLv3）
  * 版权归原作者所有，按 GPLv3 使用。
  * 修改：包名；依赖用本工程的桩类替换。
  */

@@ -15,7 +15,7 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * 全免漫画（api-cdn.kaimanhua.com，productname=qmmh）专用爬虫。
+ * 全免漫画（api-cdn.kaimanhua.com，productname=qmmh）专用解析器。
  *
  * ⚠️ 和神漫画（kanman）不是同一套接口：神漫画图片是明文的，这边要
  *    md5 签名 + AES 解密 + access-token。只是图片 CDN 同域（hw-chapter2.kaimanhua.com）。

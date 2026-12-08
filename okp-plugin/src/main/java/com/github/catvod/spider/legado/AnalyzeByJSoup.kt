@@ -1,7 +1,7 @@
 package com.github.catvod.spider.legado
 
 /*
- * 移植自「开源阅读 / Legado」 https://github.com/gedoor/legado
+ * 移植自开源阅读项目 Legado（GPLv3）
  * 版权归原作者所有，按 GPLv3 使用。
  * 修改：包名；jsoup 1.15.4 API 适配；去掉 Book/App/协程 依赖。
  */
