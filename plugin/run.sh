@@ -3,35 +3,35 @@ set -e
 export LANG=en_US.UTF-8
 
 # =====================================================================
-#  comics 插件打包脚本（产物落在 fastcommic/plugin/，不在 build/ 里）
+#  comics 插件打包脚本（产物落在 okp-plugin/plugin/，不在 build/ 里）
 #
-#  clean 安全：产物都在 fastcommic/plugin/，clean 只删 build/，删不到这里的
+#  clean 安全：产物都在 okp-plugin/plugin/，clean 只删 build/，删不到这里的
 #  jar / api.json。只是 clean 完 aar 没了，要重新 assembleDebug 再跑本脚本。
 #
 #  用法：
-#     1) ./gradlew :fastcommic:assembleDebug       # clean 过也没事，重新编即可
-#     2) bash fastcommic/plugin/run.sh            # 出 dex jar + api.json + zip
+#     1) ./gradlew :okp-plugin:assembleDebug       # clean 过也没事，重新编即可
+#     2) bash okp-plugin/plugin/run.sh            # 出 dex jar + api.json + zip
 # =====================================================================
 
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT_DIR=$(cd "${SCRIPT_DIR}/.." && pwd)
 # 兼容两种布局：
-#   1) <repo>/fastcommic/plugin/run.sh   （模块内）
-#   2) <repo>/plugin/run.sh + <repo>/fastcommic/  （独立开源仓库，当前布局）
-if [ -d "${ROOT_DIR}/fastcommic/src" ]; then
-    MODULE_DIR="${ROOT_DIR}/fastcommic"
+#   1) <repo>/okp-plugin/plugin/run.sh   （模块内）
+#   2) <repo>/plugin/run.sh + <repo>/okp-plugin/  （独立开源仓库，当前布局）
+if [ -d "${ROOT_DIR}/okp-plugin/src" ]; then
+    MODULE_DIR="${ROOT_DIR}/okp-plugin"
 else
     MODULE_DIR="${ROOT_DIR}"
 fi
 
-AAR_PATH="${MODULE_DIR}/build/outputs/aar/fastcommic-debug.aar"   # gradle 生成，只读
+AAR_PATH="${MODULE_DIR}/build/outputs/aar/okp-plugin-debug.aar"   # gradle 生成，只读
 SRC_API="${MODULE_DIR}/src/main/assets/api.json"                  # 站点配置源头
 
-OUT_DIR="${SCRIPT_DIR}"                    # 产物目录：fastcommic/plugin/
+OUT_DIR="${SCRIPT_DIR}"                    # 产物目录：okp-plugin/plugin/
 WORK_DIR="${SCRIPT_DIR}/.work"             # 临时目录（class/dex），可随时删
 OUT_JAR="${OUT_DIR}/spider-final.jar"
 OUT_API="${OUT_DIR}/api.json"
-PLUGIN_NAME="${PLUGIN_NAME:-FastCommic}"        # 插件名 = 解压后的文件夹名
+PLUGIN_NAME="${PLUGIN_NAME:-OkpPlugin}"        # 插件名 = 解压后的文件夹名
 OUT_ZIP="${OUT_DIR}/${PLUGIN_NAME}.zip"
 
 ANDROID_SDK="${ANDROID_SDK:-$HOME/Library/Android/sdk}"
@@ -51,7 +51,7 @@ PYEOF
 # 1) 检查输入
 if [ ! -f "${AAR_PATH}" ]; then
     echo "❌ 缺少 aar：${AAR_PATH}"
-    echo "   先跑 ./gradlew :fastcommic:assembleDebug（不要加 clean）"
+    echo "   先跑 ./gradlew :okp-plugin:assembleDebug（不要加 clean）"
     exit 1
 fi
 if [ ! -f "${D8_JAR}" ]; then

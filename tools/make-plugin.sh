@@ -9,7 +9,7 @@ KW="${2:-电影}"
 
 if [ ! -f plugin/spider-final.jar ]; then
   echo "==> 首次运行：编译插件 jar（需要 Android SDK）"
-  ./gradlew :fastcommic:assembleDebug
+  ./gradlew :okp-plugin:assembleDebug
   bash plugin/run.sh
 fi
 

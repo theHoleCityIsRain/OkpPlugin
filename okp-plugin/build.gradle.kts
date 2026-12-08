@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.catvod.fastcommic"
+    namespace = "com.github.catvod.okp"
     compileSdk = 34
 
     defaultConfig {

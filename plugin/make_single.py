@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-从 fastcommic/src/main/assets/api.json 抽出单个站点，生成"单站插件"。
+从 okp-plugin/src/main/assets/api.json 抽出单个站点，生成"单站插件"。
 
 每个插件目录 = 插件名：
     插件名/
@@ -15,8 +15,8 @@ import json, os, shutil, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-# 兼容两种布局：<repo>/fastcommic/plugin 与 <repo>/plugin + <repo>/fastcommic
-MODULE = os.path.join(ROOT, 'fastcommic') if os.path.isdir(os.path.join(ROOT, 'fastcommic', 'src')) else ROOT
+# 兼容两种布局：<repo>/okp-plugin/plugin 与 <repo>/plugin + <repo>/okp-plugin
+MODULE = os.path.join(ROOT, 'okp-plugin') if os.path.isdir(os.path.join(ROOT, 'okp-plugin', 'src')) else ROOT
 SRC = os.path.join(MODULE, 'src/main/assets/api.json')
 JAR = os.path.join(HERE, 'spider-final.jar')
 
@@ -30,7 +30,7 @@ def main():
     if not os.path.exists(SRC):
         sys.exit('找不到 %s' % SRC)
     if not os.path.exists(JAR):
-        sys.exit('找不到 %s（先跑 bash fastcommic/plugin/run.sh）' % JAR)
+        sys.exit('找不到 %s（先跑 bash okp-plugin/plugin/run.sh）' % JAR)
 
     src = json.load(open(SRC, encoding='utf-8'))
     by_key = {s.get('key'): s for s in src.get('sites', [])}

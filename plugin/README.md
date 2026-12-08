@@ -4,7 +4,7 @@
 
 ```
 spider-final.jar      插件 dex（Android 可加载）
-api.json              站点配置（从 fastcommic/src/main/assets/api.json 同步）
+api.json              站点配置（从 okp-plugin/src/main/assets/api.json 同步）
 <PLUGIN_NAME>/        部署目录（jar + api.json）
 <PLUGIN_NAME>.zip     可直接导入的插件包（解压后目录名 = 插件名）
 ```
@@ -15,9 +15,9 @@ api.json              站点配置（从 fastcommic/src/main/assets/api.json 同
 
 ```bash
 # 1) 先编 aar
-./gradlew :fastcommic:assembleDebug
+./gradlew :okp-plugin:assembleDebug
 
-# 2) 出插件包（默认插件名 FastCommic，可覆盖）
+# 2) 出插件包（默认插件名 OkpPlugin，可覆盖）
 bash plugin/run.sh
 PLUGIN_NAME=我的插件 bash plugin/run.sh
 ```
@@ -26,7 +26,7 @@ PLUGIN_NAME=我的插件 bash plugin/run.sh
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `PLUGIN_NAME` | `FastCommic` | 插件名 = 解压后的文件夹名 |
+| `PLUGIN_NAME` | `OkpPlugin` | 插件名 = 解压后的文件夹名 |
 | `ANDROID_SDK` | `$HOME/Library/Android/sdk` | Android SDK 路径 |
 | `BUILD_TOOLS` | `34.0.0` | 提供 d8 的 build-tools 版本 |
 

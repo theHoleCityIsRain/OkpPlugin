@@ -1,4 +1,4 @@
-# fastcommic（插件）
+# OkpPlugin（插件模块）
 
 本模块是 CatVod / TVBox 风格的爬虫插件，**以 GPLv3 发布**（见 [LICENSE](LICENSE)）。
 

@@ -1,4 +1,4 @@
-# FastCommic 项目说明（给 AI Agent）
+# OkpPlugin 项目说明（给 AI Agent）
 
 这是一个 Android 插件工程：把网站规则编译成可热插拔的 `spider-final.jar` + `api.json`。
 给人看的说明在 `README.md`，这里是 **Agent 工作时必须遵守的约定**。
@@ -6,7 +6,7 @@
 ## 构建
 
 ```bash
-./gradlew :fastcommic:assembleDebug     # 需要 JDK 11+ / Android SDK（build-tools 提供 d8）
+./gradlew :okp-plugin:assembleDebug     # 需要 JDK 11+ / Android SDK（build-tools 提供 d8）
 bash plugin/run.sh                      # aar -> dex jar -> api.json -> <PLUGIN_NAME>.zip
 PLUGIN_NAME=我的插件 bash plugin/run.sh   # 自定义插件名（= 解压目录名，同名覆盖）
 ```
@@ -16,12 +16,12 @@ PLUGIN_NAME=我的插件 bash plugin/run.sh   # 自定义插件名（= 解压目
 ## 目录
 
 ```
-fastcommic/src/main/java/com/github/catvod/spider/
+okp-plugin/src/main/java/com/github/catvod/spider/
   JsonRuleSpider.kt     通用规则引擎（CSS/JSONPath/XPath/JS）
   XgcartoonSpider.kt    示例：专用爬虫（接口拿 vid -> Bunny playlist.m3u8）
   ...                   其它站点专用类
   legado/               从 Legado 移植的选择器求值层 —— **不要改**
-fastcommic/src/main/assets/api.json   站点配置（运行时读取）
+okp-plugin/src/main/assets/api.json   站点配置（运行时读取）
 tools/vodgen.py         网址 -> 插件 zip 生成器（MVP，browserPlay）
 tools/RuleProbe.java    规则离线体检
 .agents/skills/url-to-plugin/SKILL.md 给 DSH/Agent 的完整流程

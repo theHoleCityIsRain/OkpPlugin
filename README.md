@@ -1,11 +1,11 @@
-# FastCommic
+# OkpPlugin
 
 一个面向 Android TV / 手机播放器的 **漫画 / 图文 / 小说插件**，可独立编译成可热插拔的
 `spider-final.jar` + `api.json` 插件包。
 
 > 本项目以 **GPLv3** 发布。插件里的规则引擎部分移植自
 > [Legado（开源阅读）](https://github.com/gedoor/legado)（GPLv3），详见
-> [fastcommic/LICENSE](LICENSE) 与 [fastcommic/README.md](fastcommic/README.md)。
+> [okp-plugin/LICENSE](LICENSE) 与 [okp-plugin/README.md](okp-plugin/README.md)。
 
 ## 特性
 
@@ -22,7 +22,7 @@
 ## 目录结构
 
 ```
-fastcommic/                 Gradle 模块（library）
+okp-plugin/                 Gradle 模块（library）
   src/main/java/...         Kotlin 源码
   src/main/assets/api.json  站点配置（插件运行时读取）
   README.md                 模块内部说明（架构、依赖、来源声明）
@@ -45,9 +45,9 @@ plugin/
 
 ```bash
 # 1) 编 aar
-./gradlew :fastcommic:assembleDebug
+./gradlew :okp-plugin:assembleDebug
 
-# 2) 出插件包（plugin/FastCommic.zip）
+# 2) 出插件包（plugin/OkpPlugin.zip）
 bash plugin/run.sh
 ```
 
@@ -149,7 +149,7 @@ bash tools/make-plugin.sh https://example.com 关键词
 
 ## 许可证
 
-GPLv3。第三方组件与移植代码的来源声明见 [fastcommic/README.md](fastcommic/README.md)。
+GPLv3。第三方组件与移植代码的来源声明见 [okp-plugin/README.md](okp-plugin/README.md)。
 
 ## 视频站点生成器（MVP）
 

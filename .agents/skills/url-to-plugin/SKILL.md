@@ -7,7 +7,7 @@ description: Turn a video (or manga/novel) website into an installable OpenPlaye
 
 目标：用户只贴一个网址，产出 `plugin/<站点名>-<hash>.zip`，电视/播放器导入即用。
 
-**先读**：`AGENTS.md`（构建命令、目录约定、api.json 规则字段）。不要修改 `fastcommic/src/main/java/com/github/catvod/spider/legado/` 下的 Legado 移植代码。
+**先读**：`AGENTS.md`（构建命令、目录约定、api.json 规则字段）。不要修改 `okp-plugin/src/main/java/com/github/catvod/spider/legado/` 下的 Legado 移植代码。
 
 ## 0. 环境自检（一次）
 
@@ -65,11 +65,11 @@ python3 tools/vodgen.py <URL> --kw <一个站内确实存在的关键词>
    - 返回 AES 串 → 在 `QuanMianSpider.kt` 里找现成的 `AES/CBC` 用法
    - 需要签名 → 参考 `AiYouManSpider.kt` 的 md5 签名写法
 4. 写专用 Spider（继承 `JsonRuleSpider`，只覆盖 `detailContent` / `playerContent`）：
-   - 文件：`fastcommic/src/main/java/com/github/catvod/spider/XxxSpider.kt`
+   - 文件：`okp-plugin/src/main/java/com/github/catvod/spider/XxxSpider.kt`
    - 详情返回 vod JSON：`vod_play_from` + `vod_play_url = "集名$chapterId#..."`
    - 播放返回 `Result.get().url(m3u8).parse(0).header(...)`
 5. api.json 里该站点改成：`"api": "csp_XxxSpider"`，`ext.key` 必须等于站点 `key`（否则 vod_id 会变成 `@@url`）。
-6. 重新打包：`./gradlew :fastcommic:assembleDebug` → `bash plugin/run.sh`。
+6. 重新打包：`./gradlew :okp-plugin:assembleDebug` → `bash plugin/run.sh`。
 
 ## 4. 验证（必须做，别只编译）
 
