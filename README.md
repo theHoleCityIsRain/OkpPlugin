@@ -6,6 +6,11 @@
 > 本项目以 **GPLv3** 发布。插件里的选择器求值层移植自开源阅读项目 Legado（GPLv3），
 > 来源与移植范围见 [okp-plugin/README.md](okp-plugin/README.md)。
 
+## 下载
+
+- 官方下载页（APK）：https://okplayer.online
+- 源码 / 历史版本：本仓库 Releases
+
 ## 特性
 
 - **通用规则引擎** `JsonRuleSpider`
