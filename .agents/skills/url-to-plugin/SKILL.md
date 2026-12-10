@@ -82,6 +82,15 @@ python3 tools/vodgen.py <URL> --kw <一个站内确实存在的关键词>
 5. api.json 里该站点改成：`"api": "csp_XxxSpider"`，`ext.key` 必须等于站点 `key`（否则 vod_id 会变成 `@@url`）。
 6. 重新打包：`./gradlew :okp-plugin:assembleDebug` → `bash plugin/run.sh`。
 
+### 播放地址在 JS 里解不出来？
+
+如果播放页只有混淆/加密 JS（如 `player_aaaa` + 外部播放器 + CryptoJS），不要在插件里逆向：
+
+1. 写专用 Spider，`detailContent` 正常解析剧集；
+2. `playerContent` 调 `WebSniffer.sniff(context, 播放页, referer)`，
+   用真实 WebView 截获 `.m3u8`（通用能力，见 `AGENTS.md`）；
+3. 剧集列表有多线路时按集名去重，避免重复条目。
+
 ## 4. 验证（必须做，别只编译）
 
 ```bash

@@ -42,6 +42,17 @@ tools/RuleProbe.java    规则离线体检
 - 列表规则要能过滤掉 AMP/Nuxt 的模板占位行（name/href 含 `{{` 的跳过）。
 - 新增站点优先只改 `api.json`；接口有签名/AES/私有播放器时才写专用 Spider。
 
+## 封面方向（强约束）
+
+**默认竖版**。站点没有明确要求横版时，不要给 `land`，也不要在 explore 的 `id` 上加 `_L`。
+
+只有用户**明确说**"这个站要横版/封面是横向的"（例如 YouTube 这类 16:9 视频站）时，才：
+
+- explore 里写 `"id": "c0_L"`（引擎会输出 `land: 1`，列表网格变横版）；
+- 或在列表项里 `put("land", 1)`。
+
+规则一句话：**竖版是默认，横版必须有人明确要求**。拿不准就竖版。
+
 ## 输出格式（强约束，别写错）
 
 `detailContent` 的返回**必须按 `tag` 区分**，三种类型互不通用：
@@ -54,6 +65,28 @@ tools/RuleProbe.java    规则离线体检
 
 专用 Spider 覆写 `detailContent` 时同样遵守；`chapterId` 用 `key@@章节地址` 打包，
 `playerContent` 收到后按 `substringAfter("@@")` 解析。
+
+## WebView 嗅探（WebSniffer）
+
+播放地址由页面 JS 在浏览器端解出（混淆 / AES / 动态签名）时，不要硬逆向，
+用 `WebSniffer.sniff(context, pageUrl, referer)`：
+
+- 内部起一个真实 WebView 加载播放页，`shouldInterceptRequest` 截获 `.m3u8`；
+- 命中或超时（默认 25s）后自动 `destroy`；
+- 返回 `Hit(url, referer)`，`playerContent` 直接返回该地址即可。
+
+```kotlin
+override fun playerContent(flag: String, id: String, vipFlags: List<String>): String {
+    val hit = WebSniffer.sniff(context!!, id.substringAfter("@@"), referer = "$SITE/")
+        ?: return Result.error("未捕获到播放地址")
+    return Result.get().url(hit.url).parse(0)
+        .header(mapOf("User-Agent" to UA, "Referer" to (hit.referer ?: pageUrl)))
+        .string()
+}
+```
+
+注意：WebView 只能主线程创建/销毁（WebSniffer 已处理），调用方必须在子线程
+（spider 的 `playerContent` 就是）；站点有多条线路时，剧集列表按集名去重。
 
 ## 规则语法（书源风格）
 

@@ -179,3 +179,39 @@ python3 tools/vodgen.py https://example.com --kw 测试关键词
 
 > `browserPlay` 要求列表项的 `vod_id` 就是可直接打开的详情页 URL——插件侧已经对
 > `tag=browserPlay/webBook` 输出裸 URL（不带 `key@@` 前缀）。
+
+## 安装与验证
+
+插件用 zip 分发，导入后即可使用，不需要重新编译 App。
+
+### 1. 打开插件中心
+
+![插件中心](docs/images/01-plugin-center.webp)
+
+### 2. 从本地新增 zip 插件
+
+支持 macOS / Windows：安装「应用宝 PC 引擎」后运行 OkPlayer，进入 **插件中心 → 插件**
+→ 点 **从本地新增(Zip)**，选择下载好的单站 zip。
+
+![从本地新增 Zip](docs/images/02-import-zip.webp)
+
+### 3. 部署到手机 / 电视 / 平板（可选）
+
+真机使用时可点 **上传**，把 zip 存到自己的云空间；
+手机端打开同一账号的云空间，刷新后下载即可完成部署。
+
+![上传云空间](docs/images/03-cloud-upload.webp)
+
+### 4. 载入已安装插件
+
+导入完成后，点 **已安装载入**，选择对应插件。
+
+![已安装载入](docs/images/04-installed.webp)
+
+### 5. 回到插件中心查看效果
+
+返回插件中心即可看到插件提供的内容；如果更新了 zip，点 **刷新按钮** 重新加载插件。
+
+![刷新后效果](docs/images/05-refresh-result.webp)
+
+> 说明：插件只提供解析与播放能力，不内置任何内容源；所有内容均来自插件所指向的第三方站点。
