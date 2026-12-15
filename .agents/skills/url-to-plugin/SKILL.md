@@ -126,6 +126,21 @@ ls -lh plugin/<站点名>-<hash>.zip
 把漫画写成 vod 格式，App 会一直提示"加载失败/没有章节"。打完包至少确认一次
 `SpiderDebug` 里 `detailContent` 的输出是 `commicChapterData` 而不是 `{"list":[{"vod_..."}]}`。
 
+## 配置类条目
+
+配置/登录/画质/免责声明这类条目，`vod_id` 必须是 `config_<action>`：
+
+```
+config_login   扫码登录
+config_logout  退出登录
+config_quality 画质选择
+config_adult   18+ 确认
+```
+
+- 只要 id 包含 `config`，引擎就走配置流程：打开独立 Activity，不会进播放器；
+- `<action>` 由插件自己解释；判断用 `id.contains("config")` 再按 action 分流，不要写 `== "config"`；
+- 未登录时登录项放第一位，已登录时放最后。
+
 ## 检查清单
 
 - [ ] `ext.key` 与站点 `key` 一致
@@ -134,4 +149,5 @@ ls -lh plugin/<站点名>-<hash>.zip
 - [ ] m3u8 实测 200 + `#EXTM3U`
 - [ ] `tag=manga/novel` 的详情输出是 ChapterList / NovelChpterList，不是 vod
 - [ ] 没有把抓包令牌/账号写进代码或 api.json
+- [ ] 配置类条目的 `vod_id` 使用 `config_<action>`，没有进播放器
 - [ ] 构建命令只改本仓库文件，不动 `legado/` 移植层

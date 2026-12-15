@@ -99,3 +99,19 @@ override fun playerContent(flag: String, id: String, vipFlags: List<String>): St
 2. 至少验证：搜索有数据、详情有章节/剧集、播放地址 `curl` 返回 200（m3u8 要 `#EXTM3U`）；
 3. 不提交 `local.properties`、构建产物、抓包令牌、账号信息；
 4. 明确告知用户插件行为与限制。
+
+## 配置类 item 的 id 约束（强约束）
+
+配置/登录/画质/免责声明这类条目的 `vod_id` 必须是 **`config_<action>`** 形式：
+
+```
+config_login   扫码登录
+config_logout  退出登录
+config_quality 画质选择
+config_adult   18+ 确认
+```
+
+- **只要 id 包含 `config`**，引擎就走配置流程：打开独立 Activity，**不进播放器页面**；
+- `<action>` 由插件自己解释，引擎不关心；
+- 判断用 `id.contains("config")` 再按 action 分流，不要写 `== "config"`；
+- 未登录时登录项放第一位，已登录时放最后。
